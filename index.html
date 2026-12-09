@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Presentation Proposal · Gipre Naparan</title>
+<meta name="claude:search" content="An interactive proposal for turning a PowerPoint into an animated HTML presentation, with a scroll-animated 3D character, a day-by-day timeline and package pricing. A slide-count slider and a guided assistant build a quote request, downloadable as a PDF with the client's reference and message. Dark tech design with a glowing dot grid, Geist type and an electric-blue accent.">
+<meta name="description" content="Your slide deck rebuilt as a fast, animated HTML presentation that runs offline from one file. Set your slide count, pick your features and send a quote request with your deck.">
+<meta name="theme-color" content="#07090C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090C'/%3E%3Cpath d='M18 22l10 10-10 10' stroke='%234D9FFF' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 44h14' stroke='%23E9ECF1' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geist-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- preloader -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__term"><span>$ build presentation --from your-deck.pptx</span><span>compiling <b id="loadNum">0</b>%</span></div>
+  <div class="loader__line"><i></i></div>
+</div>
+
+<!-- layers -->
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="links" aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="studio-labels" id="studioLabels" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+<div class="bubble" id="bubble" aria-live="polite"></div>
+
+<!-- nav -->
+<header class="nav">
+  <a href="#top" class="nav__mark" data-cursor="Top"><b>&gt;_</b>gipre naparan</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#what" data-cursor="Go"><b>01</b>What you get</a>
+    <a href="#process" data-cursor="Go"><b>02</b>Process &amp; timeline</a>
+    <a href="#packages" data-cursor="Go"><b>03</b>Design levels</a>
+    <a href="#build" data-cursor="Go"><b>04</b>Build yours</a>
+    <a href="#terms" data-cursor="Go"><b>05</b>Terms</a>
+  </nav>
+  <a href="#build" class="btn btn--small mag" data-cursor="Build">Request a quote <span class="nav__total" id="navTotal"></span></a>
+  <div class="nav__progress"><i id="progress"></i></div>
+</header>
+
+<nav class="srail" aria-label="Jump to section">
+  <a href="#top" data-sec="hero"><i></i><span>Intro</span></a>
+  <a href="#what" data-sec="what"><i></i><span>What you get</span></a>
+  <a href="#process" data-sec="process"><i></i><span>Process</span></a>
+  <a href="#timeline" data-sec="timeline"><i></i><span>Timeline</span></a>
+  <a href="#packages" data-sec="packages"><i></i><span>Design levels</span></a>
+  <a href="#build" data-sec="build"><i></i><span>Quote request</span></a>
+  <a href="#terms" data-sec="terms"><i></i><span>Terms</span></a>
+  <a href="#contact" data-sec="cta"><i></i><span>Get started</span></a>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" data-chapter="hero">
+  <div class="hero__meta"><span class="pill"><i></i>Proposal · Interactive HTML presentation</span><span id="today"></span></div>
+  <p class="hero__type" aria-hidden="true"><span class="hero__prompt">&gt;</span> <span id="typed">editable text, no code</span><i class="caret"></i></p>
+  <h1 class="hero__title"><span class="line">Presentation</span><span class="line dim">proposal.</span></h1>
+  <p class="hero__sub split">Your PowerPoint, rebuilt as a fast, animated HTML presentation that runs offline from one file — your wording untouched, text you can edit yourself, and 60 days of free adjustments.</p>
+  <div class="hero__cta">
+    <a href="#build" class="btn mag" data-cursor="Build">Request a quote</a>
+    <a href="#packages" class="btn btn--line hero__see" data-cursor="See">See the levels <i aria-hidden="true">→</i></a>
+  </div>
+  <div class="hero__studio" id="studio" aria-hidden="true"></div>
+  <div class="hero__stats">
+    <div><small>free</small><b><span class="count" data-to="60">0</span> days</b><span data-tip="Wording, numbers, dates, images, colors and small layout fixes after delivery, at no extra cost. After that, $35 an hour, quoted first.">of adjustments after delivery</span></div>
+    <div><small>just</small><b><span class="count" data-to="1">0</span> file</b><span data-tip="Fonts, images and videos are packed inside one HTML file. Opens in Chrome or Edge, no install, no internet needed.">that works offline</span></div>
+    <div><small>your wording</small><b><span class="count" data-to="100">0</span>%</b><span data-tip="I redesign and rebuild; I don't rewrite. Every word stays as you wrote it unless you ask for a change.">kept as you wrote it</span></div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><span>scroll</span><i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee__track">
+  <span>Editable text</span><i>/</i><span>Works offline</span><i>/</i><span>Presenter tools</span><i>/</i><span>Embedded video</span><i>/</i><span>60 days of free adjustments</span><i>/</i><span>Your wording, untouched</span><i>/</i>
+  <span>Editable text</span><i>/</i><span>Works offline</span><i>/</i><span>Presenter tools</span><i>/</i><span>Embedded video</span><i>/</i><span>60 days of free adjustments</span><i>/</i><span>Your wording, untouched</span><i>/</i>
+</div></div>
+
+<!-- 01 WHAT YOU GET -->
+<section class="sec what" id="what" data-chapter="what">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">01</span>Overview</div><h2 class="split-h">What you get</h2>
+  </div>
+  <p class="lead split">One HTML file that opens in Chrome or Edge, runs offline and presents like an app: the same content as your deck, a new design, and real motion.</p>
+  <ol class="feats" id="feats"></ol>
+  <p class="scope-note"><b>Not part of this service</b>Writing or rewriting your content, filming or editing original video, translations, and presenting the deck for you. Your wording stays exactly as you wrote it unless you ask for a change.</p>
+</section>
+
+<!-- 02 PROCESS (horizontal) -->
+<section class="process" id="process" data-chapter="process">
+  <div class="process__pin">
+    <div class="process__head">
+      <div class="kick"><span class="sec__num">02</span>How it works</div><h2 class="split-h">Six steps, <span class="dim">no surprises.</span></h2>
+    </div>
+    <div class="process__track" id="track">
+      <article class="step"><span class="step__n">01</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><h3>Send your deck</h3><p>PowerPoint or PDF with final wording, your logo, colors and any videos.</p><small>Day 1</small></article>
+      <article class="step"><span class="step__n">02</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><h3>Design direction</h3><p>2–3 sample slides in the new style, for your OK before the full build.</p><small>Day 1–3</small></article>
+      <article class="step"><span class="step__n">03</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><h3>Full build</h3><p>Every slide, motion, charts, video and presenter tools, in one file.</p><small>Depends on slides &amp; design</small></article>
+      <article class="step"><span class="step__n">04</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><h3>Review</h3><p>You click through it all. Your revision rounds happen here.</p><small>Final days</small></article>
+      <article class="step"><span class="step__n">05</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M10 8l4 2-4 2z"/></svg><h3>Deliver</h3><p>The final offline file, plus any preview link or PowerPoint copy you chose.</p><small>Delivery day</small></article>
+      <article class="step"><span class="step__n">06</span><svg class="step__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg><h3>60 days of edits</h3><p>Wording, numbers, images and small fixes, free for 60 days. Then $35 an hour.</p><small>After delivery</small></article>
+      <article class="step step--need"><h3 data-tip="Work starts once the deposit and these items arrive. Late feedback moves the delivery date.">What I need from you</h3><ul><li>The final deck (PowerPoint or PDF) with approved wording</li><li>Your logo, brand colors and fonts</li><li>Any videos (MP4) and the links for QR codes</li><li>Your speaker notes, if you want them set up</li><li>One person for feedback within 2 business days</li></ul></article>
+    </div>
+    <div class="rail" aria-hidden="true"><div class="rail__line"><i id="railFill"></i></div>
+      <div class="rail__nodes"><span data-i="0"><b></b>Day 1</span><span data-i="1"><b></b>Day 2–3</span><span data-i="2"><b></b>Build</span><span data-i="3"><b></b>Review</span><span data-i="4"><b></b>Delivery</span><span data-i="5"><b></b>60 days</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE (gantt) -->
+<section class="sec timeline" id="timeline" data-chapter="timeline">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">02.1</span>What to expect</div><h2 class="split-h">How the days <span class="dim">usually run.</span></h2>
+  </div>
+  <p class="lead split">An example of how the phases run. Your real timeline depends on your slide count and design complexity, and it comes with your quote.</p>
+  <div class="tl">
+    <div class="tl__tabs" role="tablist">
+      <button class="chip" role="tab" data-tl="essentials" data-cursor="Show">Example · 20 simple slides</button>
+      <button class="chip on" role="tab" data-tl="professional" data-cursor="Show">Example · 35 custom slides</button>
+      <button class="chip" role="tab" data-tl="premium" data-cursor="Show">Example · 50 stage-ready slides</button>
+    </div>
+    <div class="gantt" id="gantt"></div>
+    <p class="tl__swipe" aria-hidden="true">swipe to see every day <i>→</i></p>
+    <div class="tl__legend"><span><i class="lg lg--me"></i>I work on it</span><span data-tip="Steps that wait on you. Feedback within 2 business days keeps the timeline on track."><i class="lg lg--you"></i>Your turn (feedback, content)</span><span><i class="lg lg--ms"></i>Milestone</span></div>
+  </div>
+</section>
+
+<!-- 03 PACKAGES -->
+<section class="sec packages" id="packages" data-chapter="packages">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">03</span>Design levels</div><h2 class="split-h">Pick a level, <span class="dim">get a quote.</span></h2>
+  </div>
+  <p class="lead split">Three starting points for how much design and motion your deck gets. Every deck is quoted on your real slides, because slide count and complexity set the price and the timeline.</p>
+  <div class="pk" id="pk"></div>
+
+  <div class="cmp">
+    <div class="cmp__bars">
+      <h4 class="kick" data-tip="I quote every deck after seeing it, so you only pay for what your deck needs.">What sets your price and timeline</h4>
+      <ul class="why">
+        <li><b>01</b><span><strong>Slide count</strong>More slides take more days. Set yours with the slider in the builder.</span></li>
+        <li><b>02</b><span><strong>Design complexity</strong>Simple restyle, custom layouts, or 3D and interactive cards.</span></li>
+        <li><b>03</b><span><strong>Motion and media</strong>Animated charts, click builds, videos and teaser intros.</span></li>
+        <li><b>04</b><span><strong>Extra files</strong>A matching PowerPoint, a PDF copy, or an online link.</span></li>
+      </ul>
+    </div>
+    <div class="cmp__big">
+      <div><b>01</b><span>Build your request below and download it, or copy the summary.</span></div>
+      <div><b>02</b><span data-tip="The reference can be a deck, a website or a few screenshots. It shows the style you want, so the quote and the design match it.">Send it with <strong>your deck</strong> and <strong>a reference</strong> you like.</span></div>
+      <div><b>03</b><span>Get a fixed price and delivery date. Nothing is charged until you approve.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CONFIGURATOR -->
+<section class="sec build" id="build" data-chapter="build">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">04</span>Quote request</div><h2 class="split-h">Build your <span class="dim">request.</span></h2>
+  </div>
+  <p class="lead split">Let Pip walk you through it, or set your slide count and pick every item yourself. Download your request as a PDF and send it with your deck and a reference.</p>
+
+  <div class="cg" id="cg">
+    <div class="cg__stage" id="cgStage">
+      <div class="cg__tag"><i></i>Pip · your quote assistant</div>
+      <div class="cg__live" aria-live="polite"><span data-tip="Your slide count and design complexity so far. The price comes with your quote.">Your deck</span><b id="cgTotal">$0</b><small id="cgMonthly"></small></div>
+      <div class="cg__floor" aria-hidden="true"></div>
+    </div>
+    <div class="cg__chat">
+      <div class="cg__top">
+        <div class="cg__prog" id="cgProg"><span>1 / 12</span><i><b></b></i></div>
+        <div class="cg__ctl"><button class="cg-link" id="cgBack" disabled data-cursor="Back">← Back</button><button class="cg-link" id="cgRestart" data-cursor="Reset">Start over</button></div>
+      </div>
+      <div class="cg__log" id="cgLog" aria-live="polite"></div>
+      <div class="cg__ans" id="cgAns"></div>
+    </div>
+  </div>
+
+  <div class="cfg__intro"><span class="kick">Prefer the full list?</span><p>Every item and option is below. Anything you choose with Pip is already ticked here.</p></div>
+
+  <div class="cfg">
+    <div class="cfg__main">
+      <div class="slp" id="slp">
+        <div class="slp__head">
+          <div><span class="kick" data-tip="Your slide count and the features you pick set the price and the timeline in your quote.">How many slides?</span><p>Drag to the number of slides in your deck.</p></div>
+          <div class="slp__num"><b class="js-sln">20</b><span>slides</span></div>
+        </div>
+        <div class="slr"><input type="range" class="js-sl" id="slR" min="5" max="100" step="1" value="20" aria-label="Number of slides"><div class="slr__ticks" id="slTicks"></div></div>
+        <div class="slr__ends"><span id="slMin">5</span><span id="slMax">100+</span></div>
+        <div class="slp__fit" id="slFit"></div>
+      </div>
+
+      <div class="presets" role="group" aria-label="Start from">
+        <span class="kick">Start from a level</span>
+        <button class="chip" data-preset="essentials" data-cursor="Load">Essentials</button>
+        <button class="chip" data-preset="professional" data-cursor="Load">Professional</button>
+        <button class="chip" data-preset="premium" data-cursor="Load">Premium</button>
+        <button class="chip chip--ghost" data-preset="blank" data-cursor="Clear">Blank</button>
+      </div>
+
+      <div class="cats" id="cats"></div>
+
+      <div class="opts" id="opts"></div>
+
+      <div class="extras">
+        <div class="extra">
+          <div><b data-tip="Several decks in one order get a multi-deck discount in your quote. You can mix levels.">Number of decks</b><span>Ordering more than one deck? You get a multi-deck discount.</span></div>
+          <div class="step-q" data-sites><button aria-label="Fewer decks" data-d="-1">−</button><output id="sites">1</output><button aria-label="More decks" data-d="1">+</button></div>
+        </div>
+        <label class="extra extra--toggle" data-cursor="Toggle" hidden>
+          <div><b data-tip="Only applies if you choose a Care plan. Billed once a year, 2 months free.">Pay Care yearly</b><span>Two months free on any Care plan.</span></div>
+          <input type="checkbox" id="yearly"><i class="switch"></i>
+        </label>
+      </div>
+
+      <div class="client">
+        <h4 class="kick">Your details, reference and message</h4>
+        <div class="client__grid">
+          <label><span>Your name</span><input id="cName" autocomplete="name" placeholder="Jane Doe"></label>
+          <label><span>Company</span><input id="cCompany" autocomplete="organization" placeholder="Company LLC"></label>
+          <label><span>Email (optional)</span><input id="cEmail" type="email" autocomplete="email" placeholder="you@company.com"></label>
+          <label class="client__msg"><span>Reference link (a deck or site you like)</span><input id="cRef" type="url" placeholder="https://…"></label>
+          <label class="client__msg"><span>Your message (optional)</span><textarea id="cMsg" rows="4" maxlength="1500" placeholder="Event date, audience, decks you like, questions…"></textarea></label>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sum" id="sum" aria-label="Your quote">
+      <div class="sum__in">
+        <div class="sum__top"><span class="kick">Your request</span><span class="sum__badge" id="badge">Custom</span></div>
+        <div class="sum__totals">
+          <div class="sum__row"><span data-tip="Set with the slider. Your slide count is one of the two things that set the price and timeline.">Slides</span><b class="sum__big" id="tSlides">20</b></div>
+          <div class="sum__row sum__row--m"><span data-tip="Worked out from the features you pick: Simple, Medium or High. It sets the price and timeline together with your slide count.">Design complexity</span><b id="tCx">Simple</b></div>
+        </div>
+        <div class="sum__save" id="tSave"></div>
+        <div class="sum__btns">
+          <button class="btn mag" id="pdfBtn" data-cursor="PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Download my request</button>
+          <button class="btn btn--line" id="printBtn" data-cursor="Print">Print full proposal</button>
+        </div>
+        <details class="sum__det" id="sumDet">
+          <summary><span class="sum__pages"><b id="pagesN">0</b> slides · <b id="itemsN">0</b> features</span><i>View list</i></summary>
+          <ul class="sum__list" id="sumList"></ul>
+        </details>
+        <div class="sum__meta"><div class="sum__time" id="tTime"></div><div class="sum__cmp" id="tCmp"></div></div>
+        <div class="sum__foot"><p class="note" id="minNote"></p><button class="link-under" id="resetBtn" data-cursor="Reset">Reset</button></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 05 TERMS -->
+<section class="sec terms" id="terms" data-chapter="terms">
+  <div class="sec__head">
+    <div class="kick"><span class="sec__num">05</span>Agreement</div><h2 class="split-h">Terms, in <span class="dim">plain words.</span></h2>
+  </div>
+  <div class="acc" id="acc">
+    <details><summary data-cursor="Open">Payment<i></i></summary><p>Every deck gets a fixed quote after I review it. Once you approve: 50% to start, 50% on delivery of the final file.</p></details>
+    <details><summary data-cursor="Open">Revisions<i></i></summary><p>Each design level includes its revision rounds (Essentials 1, Professional 2, Premium 3). After delivery, adjustments and minor revisions are free for 60 days. After that, changes are $35 an hour, always quoted first. Extra revision rounds during the build are quoted first.</p></details>
+    <details><summary data-cursor="Open">Your content<i></i></summary><p>Your wording stays as provided. Content changes during the build count toward your revision rounds. Writing new content, filming or editing original video, translations and stock media fees are not included.</p></details>
+    <details><summary data-cursor="Open">Timeline<i></i></summary><p>Your delivery date is set in your quote and depends on your slide count and design complexity. The clock starts when the final deck and assets arrive and you approve the design samples. Late feedback moves the date; I tell you the new date the same day.</p></details>
+    <details><summary data-cursor="Open">Ownership<i></i></summary><p>You own the final presentation file once it is paid in full. I may show it as a portfolio sample unless you ask me not to.</p></details>
+    <details><summary data-cursor="Open">Browsers &amp; validity<i></i></summary><p>Built and tested for current Chrome and Edge on Windows and Mac; Safari and Firefox are supported on a best-effort basis. Quotes are valid for 30 days. Send a reference (a deck or site you like) with your deck so the quote matches the style you want.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact" data-chapter="cta">
+  <div class="cta__big"><span class="line">Let's make it</span><span class="line dim">move.</span></div>
+  <div class="cta__row">
+    <button class="btn btn--light mag" id="pdfBtn2" data-cursor="PDF">Download my request</button>
+    <a class="btn btn--line-light mag" id="mailBtn" href="#" data-cursor="Write">Send it to me</a>
+  </div>
+  <footer class="foot"><span>© <span id="yr"></span> Gipre Naparan</span><span>Interactive HTML presentations</span><a href="#top" data-cursor="Top">Back to top ↑</a></footer>
+</section>
+
+</main>
+
+<!-- printable proposal (used by "Print full proposal") -->
+<div class="print" id="print" aria-hidden="true"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/ScrollToPlugin.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="js/data.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
